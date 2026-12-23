@@ -1,5 +1,6 @@
-
 from fastapi import FastAPI
+from app.api.routes import health
+
 
 # Create FastAPI application
 app = FastAPI(
@@ -9,18 +10,5 @@ app = FastAPI(
 )
 
 
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to KrishiMitra AI!",
-        "project": "KrishiMitra AI",
-        "status": "Backend is running successfully"
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "application": "KrishiMitra AI"
-    }
+# Register API routes
+app.include_router(health.router)
